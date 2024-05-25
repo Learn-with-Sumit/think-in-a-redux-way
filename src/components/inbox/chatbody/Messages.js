@@ -9,7 +9,8 @@ export default function Messages({messages = []}) {
             <ul className="space-y-2">
                 {messages?.map((message) => {
                     const {message: lastMessage, senderID, _id} = message;
-                    const alignment = myid === senderID ? "end": "start";
+                    
+                    const alignment = myid === senderID._id ? "end": "start";
                     return (
                         <Message key={_id} justify={alignment} message={lastMessage} />
                     )
