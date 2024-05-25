@@ -10,7 +10,6 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         userLoggedIn: (state, action) => {
-            console.log(action.payload.userInfo);
             state.userInfo = action.payload.userInfo;
             state.accessToken = action.payload.accessToken
         },

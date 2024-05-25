@@ -1,4 +1,3 @@
-// import { useSelector } from "react-redux";
 import ChatItem from "./ChatItem";
 import { useGetLastConversationQuery } from "../../features/conversation/conversationsApi";
 import Error from "../ui/Error";
@@ -6,6 +5,7 @@ import TimeAgo from "../TimeAgo";
 
 export default function ChatItems() {
 	// const { userInfo } = useSelector((state) => state.auth) || {};
+	// const {_id} = userInfo;
 	const {_id} = localStorage.getItem("userInfo");
 	const {
 		data: lastConversation = [],
@@ -35,6 +35,7 @@ export default function ChatItems() {
 						name={conversation.participant.username}
 						lastMessage={conversation.lastMessage.message}
 						lastTime={<TimeAgo timestamp={conversation.lastMessage.updatedAt}/>}
+						userID={conversation.participant._id}
 					/>
 				</li>
 			);
